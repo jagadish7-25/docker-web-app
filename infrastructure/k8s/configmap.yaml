@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: dental-clinic
+data:
+  CLINIC_NAME: "Kaasvee Dental Clinic"
+  CLINIC_ADDRESS: "Chandramoulinagar, Guntur, Andhra Pradesh"
+  CLINIC_PHONE: "+91-XXXXXXXXXX"
+  CLINIC_EMAIL: "contact@kaasveedental.com"
+  CLINIC_TIMINGS: "Mon-Sun: 10:00 AM - 02:00 PM, 05:00 PM - 09:00 PM"
+  DOCTOR_NAME: "Dr. Vijay Chandra"
+  DOCTOR_TITLE: "Dental Surgeon"
