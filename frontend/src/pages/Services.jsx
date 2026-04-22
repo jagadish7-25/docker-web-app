@@ -14,6 +14,12 @@ function Services() {
       .catch(() => setLoading(false));
   }, []);
 
+  // Service icon mapping
+  const getServiceIcon = (name, index) => {
+    const icons = ['🦷', '✨', '🔬', '💎', '🛡️', '🌟', '💉', '👶', '🚨', '⚕️', '🔍', '💊'];
+    return icons[index % icons.length] || '🦷';
+  };
+
   if (loading) {
     return <div className="spinner"></div>;
   }
@@ -21,17 +27,24 @@ function Services() {
   return (
     <div className="services">
       <div className="container">
-        <h2 className="section-title">Our Dental Services</h2>
-        <p className="section-subtitle">Comprehensive care for your dental health</p>
+        <div className="section-header">
+          <span className="section-badge">Our Services</span>
+          <h2 className="section-title">Complete Dental Care</h2>
+          <p className="section-subtitle">
+            Advanced treatments with compassionate care for your perfect smile
+          </p>
+        </div>
 
         <div className="services-grid">
-          {services.map(service => (
-            <div key={service.id} className="service-card">
+          {services.map((service, index) => (
+            <div key={service.id} className="service-card fade-in">
+              <div className="service-icon">
+                {getServiceIcon(service.name, index)}
+              </div>
               <h3>{service.name}</h3>
               <p>{service.description}</p>
-              <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', fontSize: '0.9rem', color: '#6b7280' }}>
-                <span>⏱️ {service.duration_minutes} mins</span>
-                {service.price && <span>💰 ₹{service.price}</span>}
+              <div className="service-duration">
+                ⏱️ {service.duration_minutes} mins treatment
               </div>
             </div>
           ))}
